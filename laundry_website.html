@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreshFold Laundry - Uyo</title>
+  <style>
+    :root {
+      --accent: #2c7a7b;
+      --muted: #4a5568;
+      --bg: #f7fafc;
+      --card: #ffffff;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      margin: 0;
+      color: #1a202c;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(90deg, rgba(44,122,123,1) 0%, rgba(48,169,165,1) 100%);
+      color: white;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 6px;
+      object-fit: cover;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.95);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 1.25rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.08);
+      color: #1a202c;
+    }
+
+    .card h3, .card h4 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e0;
+      font-size: 14px;
+    }
+
+    button {
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      padding: 10px 16px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border: none;
+    }
+
+    .btn-reset {
+      background: white;
+      border: 1px solid #cbd5e0;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 1rem 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .small { color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .service-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img src="https://images.unsplash.com/photo-1542327897-2353b2b3b6f9?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3" alt="logo" />
+          <div>
+            <div style="font-weight:700;font-size:18px">FreshFold Laundry</div>
+            <div style="font-size:13px;opacity:.9">Clean. Fast. Delivered in Uyo.</div>
+          </div>
+        </div>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <h1>Fresh clothes, zero hassle.</h1>
+          <p class="small">Pickup &amp; delivery, eco-friendly detergents, and professional care for all fabrics.</p>
+
+          <div class="card">
+            <h3>Why choose us?</h3>
+            <ul>
+              <li>Fast same-day turnaround in Uyo</li>
+              <li>Stain removal experts</li>
+              <li>Free pickup for orders above ₦5,000</li>
+            </ul>
+          </div>
+
+          <div id="services" class="service-grid">
+            <div class="card">
+              <h4>Wash &amp; Fold</h4>
+              <p class="small">Standard wash, gentle dry, neatly folded.</p>
+            </div>
+            <div class="card">
+              <h4>Dry Cleaning</h4>
+              <p class="small">Professional solvent cleaning for delicate garments.</p>
+            </div>
+            <div class="card">
+              <h4>Ironing</h4>
+              <p class="small">Crisp press for shirts and garments.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>Book a Pickup</h3>
+          <form id="bookForm">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your full name" required>
+
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="e.g. 08159259593" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@example.com">
+
+            <label>Address</label>
+            <input type="text" name="address" placeholder="Street, area, city" required>
+
+            <label>Pickup Date</label>
+            <input type="date" name="date" required>
+
+            <label>Pickup Time</label>
+            <input type="time" name="time" required>
+
+            <label>Estimated Weight (kg)</label>
+            <input type="number" name="kgs" min="1" max="200" value="5" required>
+
+            <label>Service</label>
+            <select name="service" required>
+              <option>Wash &amp; Fold</option>
+              <option>Premium Wash</option>
+              <option>Dry Cleaning</option>
+              <option>Ironing</option>
+            </select>
+
+            <label>Special Instructions (stains, delicate items)</label>
+            <textarea name="instructions" rows="3" placeholder="Tell us about any stains, allergies, or special requests"></textarea>
+
+            <label style="margin-top:8px;display:flex;gap:8px;align-items:center">
+              <input type="checkbox" required> I agree to pickup and service terms.
+            </label>
+
+            <div style="display:flex;gap:10px;margin-top:12px;justify-content:flex-end;">
+              <button class="btn-reset" type="reset">Reset</button>
+              <button class="btn-primary" type="submit">Request Pickup</button>
+            </div>
+          </form>
+
+          <p class="small" style="margin-top:12px;text-align:center;">Or call us: <strong>08159259593</strong></p>
+        </aside>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="pricing" style="margin-top:1.5rem">
+      <h2>Pricing</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px">
+        <div class="card">
+          <h4>Basic</h4>
+          <p>₦1,500 / kg</p>
+          <p class="small">Wash &amp; Fold</p>
+        </div>
+        <div class="card">
+          <h4>Premium</h4>
+          <p>₦2,500 / kg</p>
+          <p class="small">Wash, gentle dry, fold &amp; stain treatment</p>
+        </div>
+        <div class="card">
+          <h4>Dry Clean</h4>
+          <p>From ₦1,200 / item</p>
+          <p class="small">Professional solvent cleaning</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:1.5rem">
+      <h2>Contact</h2>
+      <div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <div>
+          <p>Location: Uyo, Nigeria</p>
+          <p>Email: hello@freshfold.com</p>
+          <p>Phone: <strong>08159259593</strong></p>
+        </div>
+        <div>
+          <iframe title="FreshFold Uyo location" style="border:0;width:280px;height:160px;border-radius:8px" src="https://maps.google.com/maps?q=uyo&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 FreshFold Laundry — Uyo Branch — Built with ❤️
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('bookForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const name = data.get('name') || 'Customer';
+      const phone = data.get('phone') || '08159259593';
+      const date = data.get('date');
+      const time = data.get('time');
+      const kgs = data.get('kgs');
+      alert(`Thanks ${name}! Pickup requested for ${date} at ${time}. We'll call ${phone} to confirm. Estimated weight: ${kgs} kg.`);
+      form.reset();
+    });
+  </script>
+</body>
+
+</html>
